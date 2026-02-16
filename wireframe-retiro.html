@@ -1,0 +1,1636 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Retiros y Salidas — Wireframe</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-900">
+  <header class="bg-white border-b">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-full bg-pink-600 text-white flex items-center justify-center font-semibold">L</div>
+        <div>
+          <div class="text-xs text-gray-500">lirmi · Colegio (wireframe)</div>
+          <div class="font-semibold leading-tight">Retiros y Salidas</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button class="px-4 py-2 rounded-lg border bg-white hover:bg-gray-50 text-sm font-semibold">Exportar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-6 space-y-6">
+
+    <!-- Tabs -->
+    <section class="bg-white border rounded-2xl p-5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="tabRetiros" class="px-3 py-2 rounded-lg bg-gray-900 text-white text-sm font-semibold">Retiros</button>
+          <button id="tabSalidas" class="px-3 py-2 rounded-lg border bg-white hover:bg-gray-50 text-sm font-semibold">Salidas</button>
+        </div>
+        <div class="text-xs text-gray-500">Wireframe navegable (UI/flujo).</div>
+      </div>
+    </section>
+
+    <!-- =========================
+         TAB: RETIROS
+         ========================= -->
+    <section id="viewRetiros" class="space-y-6">
+      <section class="bg-white border rounded-2xl p-5 space-y-4">
+        <div class="space-y-1">
+          <div class="font-semibold">Retiros</div>
+          <div class="text-sm text-gray-600">Ingresa un RUT para abrir el registro en modal.</div>
+        </div>
+
+        <!-- Search (Retiros) -->
+        <div class="rounded-2xl border bg-gray-50 p-4 space-y-3">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div>
+              <div class="text-sm font-semibold">Buscar responsable / estudiante</div>
+              <div class="text-xs text-gray-600">
+                Pistolea o escribe RUT. El sistema detecta si es adulto o estudiante y abre el modal.
+              </div>
+            </div>
+            <div class="text-xs text-gray-500">
+              Tip: <span class="font-mono bg-white border rounded px-2 py-1">Enter</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col md:flex-row gap-2">
+            <input id="searchRetiro" class="w-full rounded-lg border px-3 py-2 text-sm"
+                   placeholder="Escanea o escribe: RUT (adulto o estudiante)…" />
+            <button id="btnSearchRetiro" class="px-4 py-2 rounded-lg bg-gray-900 text-white hover:bg-black text-sm font-semibold whitespace-nowrap">
+              Buscar
+            </button>
+          </div>
+
+          <!-- Ejemplos clickeables -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="ex-rut px-3 py-1.5 rounded-full border bg-white hover:bg-gray-50 text-xs font-semibold"
+                    data-rut="12.345.678-9">Ej adulto: 12.345.678-9 (Eduardo Quiroz)</button>
+            <button type="button" class="ex-rut px-3 py-1.5 rounded-full border bg-white hover:bg-gray-50 text-xs font-semibold"
+                    data-rut="9.876.543-2">Ej adulto: 9.876.543-2 (María López)</button>
+            <button type="button" class="ex-rut px-3 py-1.5 rounded-full border bg-white hover:bg-gray-50 text-xs font-semibold"
+                    data-rut="7.777.777-7">Ej adulto: 7.777.777-7 (Carlos Ramírez — sin enrolados)</button>
+            <button type="button" class="ex-rut px-3 py-1.5 rounded-full border bg-white hover:bg-gray-50 text-xs font-semibold"
+                    data-rut="21.111.111-1">Ej estudiante: 21.111.111-1 (Juan Pérez)</button>
+            <button type="button" class="ex-rut px-3 py-1.5 rounded-full border bg-white hover:bg-gray-50 text-xs font-semibold"
+                    data-rut="18.555.555-5">Ej estudiante: 18.555.555-5 (Martina González)</button>
+          </div>
+        </div>
+
+        <!-- Filters + Table -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div>
+            <label class="text-sm font-medium">Curso</label>
+            <select id="filterRetCurso" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm">
+              <option value="Todos">Todos</option>
+              <option value="1° Básico A">1° Básico A</option>
+              <option value="1° Básico B">1° Básico B</option>
+              <option value="3° Medio A">3° Medio A</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-sm font-medium">Fecha</label>
+            <input type="text" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" value="(wireframe) rango" />
+          </div>
+          <div>
+            <label class="text-sm font-medium">Motivo</label>
+            <select id="filterRetMotivo" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm">
+              <option value="Todos">Todos</option>
+              <option>Médico</option>
+              <option>Familiar</option>
+              <option>Trámite</option>
+              <option>Emergencia</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-sm font-medium">Búsqueda</label>
+            <input id="filterRetText" type="text" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" placeholder="Estudiante / retirante…" />
+          </div>
+        </div>
+
+        <div class="border rounded-xl overflow-hidden">
+          <div class="grid grid-cols-9 gap-0 bg-gray-50 text-xs font-semibold text-gray-600 px-4 py-3">
+            <div>Fecha</div>
+            <div>Curso</div>
+            <div>Estudiante</div>
+            <div>Salida</div>
+            <div>Regreso</div>
+            <div>Retirante</div>
+            <div>Motivo</div>
+            <div>Responsable</div>
+            <div class="text-right">Acciones</div>
+          </div>
+          <div id="rowsRetiros" class="divide-y"></div>
+        </div>
+
+        <p class="text-xs text-gray-500">
+          Columna <span class="font-medium">Responsable</span> se completa cuando hay autorización (p.ej., llamada).
+        </p>
+      </section>
+    </section>
+
+    <!-- =========================
+         TAB: SALIDAS
+         ========================= -->
+    <section id="viewSalidas" class="space-y-6 hidden">
+      <section class="bg-white border rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+          <div class="space-y-1">
+            <div class="font-semibold">Salidas</div>
+            <div class="text-sm text-gray-600">Registrar salidas grupales con lista explícita de estudiantes.</div>
+          </div>
+          <div class="flex gap-2">
+            <button id="btnOpenSalida" class="px-4 py-2 rounded-lg bg-pink-600 text-white hover:bg-pink-700 text-sm font-semibold">
+              + Registrar salida grupal
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div>
+            <label class="text-sm font-medium">Curso</label>
+            <select id="filterSalCurso" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm">
+              <option value="Todos">Todos</option>
+              <option value="1° Básico A">1° Básico A</option>
+              <option value="1° Básico B">1° Básico B</option>
+              <option value="3° Medio A">3° Medio A</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-sm font-medium">Fecha</label>
+            <input type="text" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" value="(wireframe) rango" />
+          </div>
+          <div>
+            <label class="text-sm font-medium">Tipo</label>
+            <select id="filterSalTipo" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm">
+              <option value="Todos">Todos</option>
+              <option>Pedagógica</option>
+              <option>Deportiva</option>
+              <option>Administrativa / Institucional</option>
+              <option>Otra</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-sm font-medium">Búsqueda</label>
+            <input id="filterSalText" type="text" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" placeholder="Responsable / motivo…" />
+          </div>
+        </div>
+
+        <div class="border rounded-xl overflow-hidden">
+          <div class="grid grid-cols-9 gap-0 bg-gray-50 text-xs font-semibold text-gray-600 px-4 py-3">
+            <div>Fecha</div>
+            <div>Curso</div>
+            <div>Tipo</div>
+            <div>Responsable</div>
+            <div>Salida</div>
+            <div>Regreso</div>
+            <div>Motivo</div>
+            <div># Estudiantes</div>
+            <div class="text-right">Acciones</div>
+          </div>
+          <div id="rowsSalidas" class="divide-y"></div>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- Overlay -->
+  <div id="overlay" class="fixed inset-0 bg-black/40 hidden z-40"></div>
+
+  <!-- =====================================================
+       MODAL: RETIRO
+       ===================================================== -->
+  <div id="modalRetiro" class="fixed inset-0 hidden items-center justify-center p-4 z-50">
+    <div class="w-full max-w-5xl bg-white rounded-2xl shadow-xl border overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-6 py-4 border-b flex items-start justify-between gap-4">
+        <div>
+          <div class="text-lg font-semibold">Nuevo retiro</div>
+          <div id="retiroModeSubtitle" class="text-sm text-gray-500">—</div>
+        </div>
+        <button class="text-gray-500 hover:text-gray-800" data-close="modalRetiro">✕</button>
+      </div>
+
+      <form id="formRetiro" class="px-6 py-5 space-y-6 overflow-y-auto">
+        <input type="hidden" id="retiroEntryMode" value="adult" />
+
+        <!-- MODO ADULTO -->
+        <section id="modeAdult" class="space-y-3">
+          <div class="font-semibold">1) Retirante (adulto)</div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="md:col-span-2">
+              <label class="text-sm font-medium">Retirante</label>
+              <select id="retiroRetiranteAdult" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" disabled>
+                <option value="">—</option>
+              </select>
+
+              <!-- Solo se usa para el caso "adulto sin estudiantes enrolados" -->
+              <div id="adultNoEnroladosBox" class="mt-3 hidden rounded-xl border bg-amber-50 border-amber-200 p-3 text-sm text-amber-900">
+                <div class="font-semibold">Adulto sin estudiantes enrolados</div>
+                <div class="mt-1 text-xs text-amber-900/80">
+                  Puedes registrar el retiro seleccionando manualmente al estudiante, adjuntando respaldo y confirmando responsabilidad institucional.
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="text-sm font-medium">Contacto (referencial)</label>
+              <div class="mt-1 rounded-lg border bg-gray-50 px-3 py-2 text-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-gray-600">Teléfono</span>
+                  <span id="telefonoApoderadoAdult" class="font-semibold text-gray-800">—</span>
+                </div>
+                <div class="mt-1 flex items-center justify-between">
+                  <span class="text-gray-600">Email</span>
+                  <span id="emailApoderadoAdult" class="font-semibold text-gray-800 truncate">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border p-4">
+            <div class="text-sm font-semibold">Estudiantes</div>
+
+            <!-- Caso enrolado: lista -->
+            <div id="adultStudentList" class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+
+            <!-- Caso NO enrolado: selector manual -->
+            <div id="adultNoEnroladoPickWrap" class="hidden mt-4 space-y-3">
+              <div class="text-sm font-semibold">Seleccionar estudiante (manual)</div>
+
+              <div class="relative">
+                <input id="adultSearchStudent" class="w-full rounded-lg border px-3 py-2 text-sm bg-white pr-10"
+                       placeholder="Buscar por nombre, RUT o curso…" autocomplete="off" />
+                <div class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs">▮▮▮</div>
+
+                <div id="adultSearchResults" class="hidden absolute left-0 right-0 mt-2 bg-white border rounded-xl shadow-lg overflow-hidden z-10">
+                  <div class="max-h-56 overflow-y-auto divide-y" id="adultResultsList"></div>
+                </div>
+              </div>
+
+              <div class="border rounded-xl p-4 bg-gray-50">
+                <div class="flex items-center justify-between">
+                  <div class="text-sm font-semibold">Seleccionados</div>
+                  <div class="text-sm text-gray-500"><span id="adultSelectedCount">0</span> estudiantes</div>
+                </div>
+                <div id="adultSelectedChips" class="mt-3 flex flex-wrap gap-2"></div>
+                <p class="mt-2 text-xs text-gray-600">
+                  Para este caso, debes seleccionar al menos un estudiante antes de registrar.
+                </p>
+              </div>
+            </div>
+
+            <div id="adultNoStudentsHint" class="mt-3 text-sm text-gray-500 hidden">No hay estudiantes enrolados (wireframe).</div>
+          </div>
+
+          <!-- Justificación obligatoria SOLO si no hay estudiantes enrolados -->
+          <section id="adultJustificacionWrap" class="hidden rounded-xl border p-4 bg-gray-50 space-y-4">
+            <div>
+              <div class="text-sm font-semibold">Justificación (obligatoria)</div>
+              <p class="mt-1 text-xs text-gray-600">
+                Este RUT adulto no tiene estudiantes enrolados. Para registrar el retiro debes justificar el caso y adjuntar respaldo.
+              </p>
+              <textarea id="adultJustificacion" class="mt-3 w-full rounded-lg border px-3 py-2 text-sm" rows="3"
+                        placeholder="Ej: 'Adulto no enrolado. Se verificó identidad y autorización verbal/administrativa. Se deja registro y respaldo adjunto.'"></textarea>
+              <p id="adultJustificacionHint" class="mt-1 text-xs text-gray-500">Obligatoria para este caso.</p>
+            </div>
+
+            <div>
+              <label class="text-sm font-medium">Respaldo (imagen)</label>
+              <input id="adultJustificacionFiles" type="file" accept="image/*" multiple
+                     class="mt-1 w-full rounded-lg border px-3 py-2 text-sm bg-white" />
+              <p class="mt-1 text-xs text-gray-600">
+                Ejemplos: foto de autorización escrita, documento, comprobante, etc. (Wireframe: solo se listan nombres).
+              </p>
+              <div id="adultFilesList" class="mt-2 text-xs text-gray-700 space-y-1"></div>
+            </div>
+
+            <div class="rounded-xl border bg-white p-4">
+              <label class="flex items-start gap-3">
+                <input id="adultAcknowledge" type="checkbox" class="mt-1 h-4 w-4" />
+                <span class="text-sm">
+                  <span class="font-semibold">Confirmo responsabilidad institucional.</span>
+                  Estoy consciente de que este adulto <span class="font-semibold">no está enrolado</span> y que el establecimiento asume la responsabilidad del retiro/salida de un menor de edad bajo este registro y respaldo.
+                </span>
+              </label>
+              <p class="mt-2 text-xs text-gray-600">
+                Este checkbox es obligatorio para poder registrar en el caso “sin enrolados”.
+              </p>
+            </div>
+          </section>
+        </section>
+
+        <!-- MODO ESTUDIANTE -->
+        <section id="modeStudent" class="space-y-3 hidden">
+          <div class="font-semibold">1) Estudiante (detectado por RUT)</div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="md:col-span-2">
+              <label class="text-sm font-medium">Estudiante</label>
+              <div class="mt-1 rounded-lg border bg-gray-50 px-3 py-2 text-sm">
+                <div class="flex items-center justify-between">
+                  <span class="text-gray-600">Nombre</span>
+                  <span id="studentName" class="font-semibold text-gray-800">—</span>
+                </div>
+                <div class="mt-1 flex items-center justify-between">
+                  <span class="text-gray-600">Curso</span>
+                  <span id="studentCurso" class="font-semibold text-gray-800">—</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="text-sm font-medium">Autorización (solo si aplica)</label>
+              <div class="mt-1 rounded-lg border bg-gray-50 px-3 py-2 text-sm">
+                <div class="text-xs text-gray-600">Se solicita si:</div>
+                <ul class="text-xs text-gray-600 list-disc pl-4">
+                  <li>Retiro autónomo</li>
+                  <li>Retirante no enrolado</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border p-4">
+            <div class="text-sm font-semibold">Quién retira</div>
+            <div class="mt-2 grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="md:col-span-2">
+                <label class="text-sm font-medium">Retirante</label>
+                <select id="retiroRetiranteStudent" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" required>
+                  <option value="">Selecciona</option>
+                </select>
+
+                <div id="studentExternoBox" class="mt-3 hidden rounded-xl border bg-amber-50 border-amber-200 p-3 text-sm text-amber-900">
+                  <div class="font-semibold">Retirante no enrolado</div>
+                  <div class="mt-1 text-xs text-amber-900/80">Requiere autorización con prueba.</div>
+                </div>
+              </div>
+
+              <div>
+                <label class="text-sm font-medium">Modalidad</label>
+                <div class="mt-1 flex flex-col gap-2 text-sm">
+                  <label class="flex items-center gap-2">
+                    <input type="radio" name="retiroModalidadStudent" value="con_persona" checked />
+                    Con persona (presencial)
+                  </label>
+                  <label class="flex items-center gap-2">
+                    <input type="radio" name="retiroModalidadStudent" value="autonomo" />
+                    Autónomo (estudiante se retira solo)
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3">
+              <label class="text-sm font-medium">Observación (opcional)</label>
+              <textarea id="retiroObsStudent" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" rows="2"
+                        placeholder="Ej: 'Apoderado confirmó por teléfono a las 11:05'."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Datos del retiro (común) -->
+        <section class="space-y-3">
+          <div class="font-semibold">2) Datos del retiro</div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+              <label class="text-sm font-medium">Fecha</label>
+              <input id="retiroFecha" type="date" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" required />
+            </div>
+            <div>
+              <label class="text-sm font-medium">Hora salida</label>
+              <input id="retiroHoraSalida" type="time" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" required />
+            </div>
+            <div class="md:col-span-2">
+              <label class="text-sm font-medium">Tipo</label>
+              <div class="mt-1 flex flex-col sm:flex-row gap-3 sm:gap-6 items-start sm:items-center text-sm">
+                <label class="flex items-center gap-2">
+                  <input type="radio" name="retiroTipo" value="definitivo" checked />
+                  Definitivo (no regresa hoy)
+                </label>
+                <label class="flex items-center gap-2">
+                  <input type="radio" name="retiroTipo" value="temporal" />
+                  Temporal (regresa hoy)
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div id="wrapHoraRegreso" class="grid grid-cols-1 md:grid-cols-4 gap-4 hidden">
+            <div class="md:col-span-1">
+              <label class="text-sm font-medium">Hora estimada de regreso</label>
+              <input id="retiroHoraRegreso" type="time" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" />
+            </div>
+            <div class="md:col-span-3 flex items-end">
+              <p class="text-xs text-gray-500">Dato estimado (sin registro de regreso). (Wireframe)</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Motivo (común) -->
+        <section class="space-y-3">
+          <div class="font-semibold">3) Motivo</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="md:col-span-1">
+              <label class="text-sm font-medium">Motivo</label>
+              <select id="retiroMotivo" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" required>
+                <option value="">Selecciona</option>
+                <option>Médico</option>
+                <option>Familiar</option>
+                <option>Trámite</option>
+                <option>Emergencia</option>
+                <option value="__otro__">Otro</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label class="text-sm font-medium">Observación (global)</label>
+              <textarea id="retiroObsGlobal" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" rows="2"
+                        placeholder="(Opcional) Información adicional."></textarea>
+              <p id="retiroObsHint" class="mt-1 text-xs text-gray-500">Solo es obligatoria si Motivo=Otro.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Autorización (cuando aplica) -->
+        <section id="authSection" class="space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="font-semibold">4) Autorización (cuando aplica)</div>
+            <button type="button" id="btnOpenAuth" class="px-3 py-2 rounded-lg border bg-white hover:bg-gray-50 text-sm font-semibold hidden">
+              Registrar / editar autorización
+            </button>
+          </div>
+
+          <div class="rounded-xl border p-4 bg-gray-50">
+            <div class="flex items-center justify-between">
+              <span class="text-gray-700 text-sm">Estado</span>
+              <span id="authBadge" class="text-xs font-semibold px-2 py-1 rounded-full bg-gray-200 text-gray-700">No requerida</span>
+            </div>
+            <div id="authSummary" class="mt-2 text-xs text-gray-600 hidden"></div>
+            <div id="authRequiredHint" class="mt-2 text-xs text-gray-500 hidden">
+              Requerida: retiro autónomo o retirante no enrolado.
+            </div>
+          </div>
+        </section>
+
+        <div class="h-2"></div>
+      </form>
+
+      <div class="px-6 py-4 border-t bg-white flex items-center justify-between gap-2">
+        <div class="text-xs text-gray-500">Wireframe: genera 1 registro por estudiante seleccionado.</div>
+        <div class="flex items-center gap-2">
+          <button type="button" class="px-4 py-2 rounded-lg border bg-white hover:bg-gray-50 text-sm font-semibold" data-close="modalRetiro">
+            Cancelar
+          </button>
+          <button type="submit" form="formRetiro" class="px-4 py-2 rounded-lg bg-pink-600 text-white hover:bg-pink-700 text-sm font-semibold">
+            Registrar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MODAL: AUTORIZACIÓN
+       ===================================================== -->
+  <div id="modalAuth" class="fixed inset-0 hidden items-center justify-center p-4 z-50">
+    <div class="w-full max-w-3xl bg-white rounded-2xl shadow-xl border overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-6 py-4 border-b flex items-start justify-between">
+        <div>
+          <div id="authTitle" class="text-lg font-semibold">Registrar autorización</div>
+          <div id="authSubtitle" class="text-sm text-gray-500">Obligatorio: medio + prueba.</div>
+        </div>
+        <button class="text-gray-500 hover:text-gray-800" data-close="modalAuth">✕</button>
+      </div>
+
+      <form id="formAuth" class="px-6 py-5 space-y-5 overflow-y-auto">
+        <section class="space-y-3">
+          <div class="font-semibold">Autorización</div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm font-medium">Apoderado que autoriza</label>
+              <select id="authApoderado" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" required>
+                <option value="">Selecciona</option>
+                <option>María López</option>
+                <option>Eduardo Quiroz</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-sm font-medium">Medio</label>
+              <select id="authMedio" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" required>
+                <option value="">Selecciona</option>
+                <option value="Llamada telefónica">Llamada telefónica</option>
+                <option value="Correo">Correo</option>
+                <option value="Presencial">Presencial</option>
+                <option value="Documento">Documento / poder</option>
+              </select>
+              <p class="mt-1 text-xs text-gray-500">Si es llamada telefónica, responsable: inspector.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm font-medium">Prueba / evidencia (obligatorio)</label>
+              <input id="authPrueba" type="text" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" required
+                     placeholder="Ej: 'Llamada registrada 11:05', 'Correo adjunto', 'Folio 123'"/>
+            </div>
+            <div>
+              <label class="text-sm font-medium">Responsable (auto)</label>
+              <input id="authResponsable" type="text" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm bg-gray-50" readonly />
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-2">
+          <div class="font-semibold">Observación (opcional)</div>
+          <textarea id="authObs" class="w-full rounded-lg border px-3 py-2 text-sm" rows="3"></textarea>
+        </section>
+
+        <div class="h-2"></div>
+      </form>
+
+      <div class="px-6 py-4 border-t bg-white flex items-center justify-end gap-2">
+        <button type="button" class="px-4 py-2 rounded-lg border bg-white hover:bg-gray-50 text-sm font-semibold" data-close="modalAuth">
+          Cancelar
+        </button>
+        <button type="submit" form="formAuth" class="px-4 py-2 rounded-lg bg-gray-900 text-white hover:bg-black text-sm font-semibold">
+          Guardar autorización
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       MODAL: SALIDA GRUPAL
+       ===================================================== -->
+  <div id="modalSalida" class="fixed inset-0 hidden items-center justify-center p-4 z-50">
+    <div class="w-full max-w-5xl bg-white rounded-2xl shadow-xl border overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-6 py-4 border-b flex items-start justify-between">
+        <div>
+          <div class="text-lg font-semibold">Registrar salida grupal</div>
+          <div class="text-sm text-gray-500">Completa contexto y selecciona estudiantes.</div>
+        </div>
+        <button class="text-gray-500 hover:text-gray-800" data-close="modalSalida">✕</button>
+      </div>
+
+      <form id="formSalida" class="px-6 py-5 space-y-6 overflow-y-auto">
+        <section class="space-y-3">
+          <div class="font-semibold">1) Contexto</div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div>
+              <label class="text-sm font-medium">Tipo de salida</label>
+              <select id="salidaTipo" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" required>
+                <option value="">Selecciona</option>
+                <option>Pedagógica</option>
+                <option>Deportiva</option>
+                <option>Administrativa / Institucional</option>
+                <option>Otra</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-sm font-medium">Responsable</label>
+              <select id="salidaProfesor" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" required>
+                <option value="">Selecciona</option>
+                <option>Camilo Mora</option>
+                <option>Isabel Loncomil</option>
+                <option>Gabriel Molina</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-sm font-medium">Fecha</label>
+              <input id="salidaFecha" type="date" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" required />
+            </div>
+            <div>
+              <label class="text-sm font-medium">Curso (opcional)</label>
+              <select id="salidaCurso" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm">
+                <option value="">—</option>
+                <option>1° Básico A</option>
+                <option>1° Básico B</option>
+                <option>3° Medio A</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="text-sm font-medium">Hora salida</label>
+              <input id="salidaHoraSalida" type="time" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" required />
+            </div>
+            <div>
+              <label class="text-sm font-medium">Hora regreso estimada</label>
+              <input id="salidaHoraRegreso" type="time" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm" required />
+            </div>
+            <div>
+              <label class="text-sm font-medium">Motivo / detalle</label>
+              <input id="salidaMotivo" type="text" class="mt-1 w-full rounded-lg border px-3 py-2 text-sm"
+                     placeholder="Ej: gimnasio municipal, visita museo…" required />
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="font-semibold">2) Estudiantes</div>
+            <div class="flex gap-2">
+              <button type="button" id="btnScanSalidaModal" class="px-3 py-2 rounded-lg border bg-white hover:bg-gray-50 text-sm font-semibold">
+                Pistolear estudiante
+              </button>
+              <button type="button" id="btnAddSeleccion" class="px-3 py-2 rounded-lg border bg-white hover:bg-gray-50 text-sm font-semibold">
+                Agregar desde lista
+              </button>
+            </div>
+          </div>
+
+          <div id="panelAddLista" class="hidden border rounded-xl p-4 bg-gray-50">
+            <div class="text-sm font-semibold">Buscar estudiante</div>
+
+            <div class="mt-2 relative">
+              <input id="salidaSearchStudent" class="w-full rounded-full border px-4 py-3 text-sm bg-white pr-10"
+                     placeholder="Haz clic aquí para escribir o escanear" autocomplete="off" />
+              <div class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs">▮▮▮</div>
+
+              <div id="salidaSearchResults" class="hidden absolute left-0 right-0 mt-2 bg-white border rounded-xl shadow-lg overflow-hidden z-10">
+                <div class="max-h-56 overflow-y-auto divide-y" id="salidaResultsList"></div>
+              </div>
+            </div>
+
+            <div class="mt-2 text-xs text-gray-600">
+              Busca por <span class="font-semibold">nombre</span> o <span class="font-semibold">RUT</span>. Enter agrega el primer resultado.
+            </div>
+          </div>
+
+          <div class="border rounded-xl p-4">
+            <div class="flex items-center justify-between">
+              <div class="text-sm font-semibold">Seleccionados</div>
+              <div class="text-sm text-gray-500"><span id="salidaCount">0</span> estudiantes</div>
+            </div>
+            <div id="salidaChips" class="mt-3 flex flex-wrap gap-2"></div>
+          </div>
+        </section>
+
+        <section class="space-y-2">
+          <div class="font-semibold">3) Observación (opcional)</div>
+          <textarea id="salidaObs" class="w-full rounded-lg border px-3 py-2 text-sm" rows="3"></textarea>
+        </section>
+
+        <div class="h-2"></div>
+      </form>
+
+      <div class="px-6 py-4 border-t bg-white flex items-center justify-end gap-2">
+        <button type="button" class="px-4 py-2 rounded-lg border bg-white hover:bg-gray-50 text-sm font-semibold" data-close="modalSalida">
+          Cancelar
+        </button>
+        <button type="submit" form="formSalida" class="px-4 py-2 rounded-lg bg-pink-600 text-white hover:bg-pink-700 text-sm font-semibold">
+          Registrar salida
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => document.querySelectorAll(s);
+    const CURRENT_USER = "Pablo Adonis (Inspector)";
+
+    // Normaliza RUT
+    function normalizeRut(input) {
+      if (!input) return "";
+      let s = String(input).trim().toUpperCase();
+      s = s.replace(/\s+/g, "");
+      s = s.replace(/\./g, "");
+      if ((s.match(/-/g) || []).length > 1) {
+        const parts = s.split("-").filter(Boolean);
+        const dv = parts.pop();
+        s = parts.join("") + "-" + dv;
+      }
+      if (!s.includes("-")) {
+        const alnum = s.replace(/[^0-9K]/g, "");
+        if (alnum.length >= 2) s = alnum.slice(0, -1) + "-" + alnum.slice(-1);
+        else s = alnum;
+      } else {
+        const [body, dv] = s.split("-");
+        const b = (body || "").replace(/[^0-9]/g, "");
+        const d = (dv || "").replace(/[^0-9K]/g, "");
+        s = b + "-" + d;
+      }
+      return s;
+    }
+
+    // -------------------------
+    // Modal helpers
+    // -------------------------
+    function openModal(id) {
+      $("#overlay").classList.remove("hidden");
+      const m = document.getElementById(id);
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+    }
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+      const anyOpen = [...$$("[id^='modal']")].some(el => !el.classList.contains("hidden"));
+      if (!anyOpen) $("#overlay").classList.add("hidden");
+      document.body.classList.remove("overflow-hidden");
+    }
+    $$("[data-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.close)));
+    $("#overlay").addEventListener("click", () => {
+      ["modalRetiro","modalSalida","modalAuth"].forEach(id => {
+        const m = document.getElementById(id);
+        if (m && !m.classList.contains("hidden")) closeModal(id);
+      });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        ["modalRetiro","modalSalida","modalAuth"].forEach(id => {
+          const m = document.getElementById(id);
+          if (m && !m.classList.contains("hidden")) closeModal(id);
+        });
+      }
+      if (e.key === "Enter" && document.activeElement?.id === "searchRetiro") {
+        e.preventDefault();
+        $("#btnSearchRetiro").click();
+      }
+    });
+
+    // -------------------------
+    // Prefill date/time
+    // -------------------------
+    const pad2 = (n) => String(n).padStart(2,"0");
+    const nowDate = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+    };
+    const nowTime = () => {
+      const d = new Date();
+      return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    };
+    function prefill() {
+      const d = nowDate();
+      const t = nowTime();
+      $("#retiroFecha").value = d;
+      $("#retiroHoraSalida").value = t;
+      $("#salidaFecha").value = d;
+      $("#salidaHoraSalida").value = t;
+      const dt = new Date();
+      dt.setMinutes(dt.getMinutes() + 60);
+      $("#salidaHoraRegreso").value = `${pad2(dt.getHours())}:${pad2(dt.getMinutes())}`;
+    }
+    function formatDateToDDMMYYYY(iso) {
+      if (!iso) return "—";
+      const [y,m,d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    // -------------------------
+    // Tabs
+    // -------------------------
+    function setTab(tab) {
+      if (tab === "Retiros") {
+        $("#tabRetiros").className = "px-3 py-2 rounded-lg bg-gray-900 text-white text-sm font-semibold";
+        $("#tabSalidas").className = "px-3 py-2 rounded-lg border bg-white hover:bg-gray-50 text-sm font-semibold";
+        $("#viewRetiros").classList.remove("hidden");
+        $("#viewSalidas").classList.add("hidden");
+      } else {
+        $("#tabSalidas").className = "px-3 py-2 rounded-lg bg-gray-900 text-white text-sm font-semibold";
+        $("#tabRetiros").className = "px-3 py-2 rounded-lg border bg-white hover:bg-gray-50 text-sm font-semibold";
+        $("#viewSalidas").classList.remove("hidden");
+        $("#viewRetiros").classList.add("hidden");
+      }
+      renderRetiros();
+      renderSalidas();
+    }
+    $("#tabRetiros").addEventListener("click", () => setTab("Retiros"));
+    $("#tabSalidas").addEventListener("click", () => setTab("Salidas"));
+
+    // -------------------------
+    // Mock data
+    // -------------------------
+    const adultsByRut = {
+      "12.345.678-9": { key:"Eduardo Quiroz|apoderado", name:"Eduardo Quiroz", tel:"+56 9 1111 1111", email:"eduardo.quiroz@mail.com" },
+      "9.876.543-2": { key:"María López|apoderado", name:"María López", tel:"+56 9 2222 2222", email:"maria.lopez@mail.com" },
+      "7.777.777-7": { key:"Carlos Ramírez|adulto_sin_enrolados", name:"Carlos Ramírez", tel:"+56 9 3333 3333", email:"carlos.ramirez@mail.com" },
+      "8.111.222-3": { key:"Pablo Adonis|funcionario", name:"Pablo Adonis", tel:"—", email:"—" }
+    };
+
+    const studentsByRut = {
+      "21.111.111-1": { name:"Juan Pérez", curso:"1° Básico A", apoderados:["Eduardo Quiroz","María López"] },
+      "18.555.555-5": { name:"Martina González", curso:"3° Medio A", apoderados:["María López"] },
+      "19.333.333-3": { name:"Diego Soto", curso:"3° Medio A", apoderados:["María López"] }
+    };
+
+    const adultsByRutN = {};
+    Object.keys(adultsByRut).forEach(k => adultsByRutN[normalizeRut(k)] = adultsByRut[k]);
+
+    const studentsByRutN = {};
+    Object.keys(studentsByRut).forEach(k => studentsByRutN[normalizeRut(k)] = studentsByRut[k]);
+
+    const studentsByAdultKey = {
+      "Eduardo Quiroz|apoderado": [
+        { name:"Juan Pérez", curso:"1° Básico A" },
+        { name:"Ana Pérez", curso:"1° Básico B" }
+      ],
+      "María López|apoderado": [
+        { name:"Martina González", curso:"3° Medio A" },
+        { name:"Diego Soto", curso:"3° Medio A" }
+      ],
+      "Carlos Ramírez|adulto_sin_enrolados": [],
+      "Pablo Adonis|funcionario": []
+    };
+
+    // Para selección manual (adulto sin enrolados) y para salidas
+    const ALL_STUDENTS = [
+      { rut:"21.111.111-1", name:"Juan Pérez", curso:"1° Básico A" },
+      { rut:"21.222.222-2", name:"Ana Pérez", curso:"1° Básico B" },
+      { rut:"19.333.333-3", name:"Diego Soto", curso:"3° Medio A" },
+      { rut:"20.444.444-4", name:"Valentina Rojas", curso:"3° Medio A" },
+      { rut:"18.555.555-5", name:"Martina González", curso:"3° Medio A" },
+      { rut:"17.666.666-6", name:"Tomás Fuentes", curso:"1° Básico A" },
+      { rut:"16.777.777-7", name:"Sofía Araya", curso:"1° Básico B" }
+    ];
+
+    let retiros = [
+      { fecha:"28/07/2025", curso:"1° Básico A", estudiante:"Juan Pérez", salida:"08:30", regreso:"—", retirante:"Eduardo Quiroz", motivo:"Familiar", responsable:"—" }
+    ];
+    let salidas = [
+      { fecha:"28/07/2025", curso:"3° Medio A", tipo:"Pedagógica", responsable:"Camilo Mora", salida:"10:00", regreso:"11:00", motivo:"Gimnasio municipal", count:14 }
+    ];
+
+    // Inicialización
+    prefill();
+    setTab("Retiros");
+
+    // -------------------------
+    // Render tables
+    // -------------------------
+    function renderRetiros() {
+      const host = $("#rowsRetiros"); host.innerHTML = "";
+      const filterCurso = $("#filterRetCurso").value || "Todos";
+      const filterMotivo = $("#filterRetMotivo").value || "Todos";
+      const filterText = ($("#filterRetText").value || "").trim().toLowerCase();
+
+      const filtered = retiros.filter(r => {
+        const okCurso = (filterCurso === "Todos") || (r.curso === filterCurso);
+        const okMotivo = (filterMotivo === "Todos") || (r.motivo === filterMotivo);
+        const hay = `${r.fecha} ${r.curso} ${r.estudiante} ${r.retirante} ${r.motivo} ${r.responsable}`.toLowerCase();
+        const okText = !filterText || hay.includes(filterText);
+        return okCurso && okMotivo && okText;
+      });
+
+      if (filtered.length === 0) {
+        host.innerHTML = `<div class="px-4 py-4 text-sm text-gray-500">Sin resultados.</div>`;
+        return;
+      }
+
+      filtered.forEach(r => {
+        const row = document.createElement("div");
+        row.className = "grid grid-cols-9 gap-0 px-4 py-4 text-sm items-center";
+        row.innerHTML = `
+          <div>${r.fecha}</div>
+          <div>${r.curso}</div>
+          <div class="truncate" title="${r.estudiante}">${r.estudiante}</div>
+          <div>${r.salida}</div>
+          <div>${r.regreso}</div>
+          <div class="truncate" title="${r.retirante}">${r.retirante}</div>
+          <div class="truncate" title="${r.motivo}">${r.motivo}</div>
+          <div class="truncate" title="${r.responsable}">${r.responsable}</div>
+          <div class="text-right text-gray-500">⋮</div>
+        `;
+        host.appendChild(row);
+      });
+    }
+
+    function renderSalidas() {
+      const host = $("#rowsSalidas"); host.innerHTML = "";
+      const filterCurso = $("#filterSalCurso").value || "Todos";
+      const filterTipo = $("#filterSalTipo").value || "Todos";
+      const filterText = ($("#filterSalText").value || "").trim().toLowerCase();
+
+      const filtered = salidas.filter(s => {
+        const okCurso = (filterCurso === "Todos") || (s.curso === filterCurso);
+        const okTipo = (filterTipo === "Todos") || (s.tipo === filterTipo);
+        const hay = `${s.fecha} ${s.curso} ${s.tipo} ${s.responsable} ${s.motivo}`.toLowerCase();
+        const okText = !filterText || hay.includes(filterText);
+        return okCurso && okTipo && okText;
+      });
+
+      if (filtered.length === 0) {
+        host.innerHTML = `<div class="px-4 py-4 text-sm text-gray-500">Sin resultados.</div>`;
+        return;
+      }
+
+      filtered.forEach(s => {
+        const row = document.createElement("div");
+        row.className = "grid grid-cols-9 gap-0 px-4 py-4 text-sm items-center";
+        row.innerHTML = `
+          <div>${s.fecha}</div>
+          <div>${s.curso}</div>
+          <div class="truncate" title="${s.tipo}">${s.tipo}</div>
+          <div class="truncate" title="${s.responsable}">${s.responsable}</div>
+          <div>${s.salida}</div>
+          <div>${s.regreso}</div>
+          <div class="truncate" title="${s.motivo}">${s.motivo}</div>
+          <div>${s.count}</div>
+          <div class="text-right text-gray-500">⋮</div>
+        `;
+        host.appendChild(row);
+      });
+    }
+
+    $("#filterRetCurso").addEventListener("change", renderRetiros);
+    $("#filterRetMotivo").addEventListener("change", renderRetiros);
+    $("#filterRetText").addEventListener("input", renderRetiros);
+    $("#filterSalCurso").addEventListener("change", renderSalidas);
+    $("#filterSalTipo").addEventListener("change", renderSalidas);
+    $("#filterSalText").addEventListener("input", renderSalidas);
+    renderRetiros(); renderSalidas();
+
+    // -------------------------
+    // Visibility helper: sección autorización
+    // -------------------------
+    function setAuthSectionVisible(visible) {
+      const sec = document.getElementById("authSection");
+      if (!sec) return;
+      sec.classList.toggle("hidden", !visible);
+    }
+
+    // -------------------------
+    // Search behavior => open modal
+    // -------------------------
+    function setMode(mode) {
+      $("#retiroEntryMode").value = mode;
+      $("#modeAdult").classList.toggle("hidden", mode !== "adult");
+      $("#modeStudent").classList.toggle("hidden", mode !== "student");
+      $("#retiroModeSubtitle").textContent =
+        mode === "adult"
+          ? "Detectado: RUT de adulto. Retirante ya seleccionado."
+          : "Detectado: RUT de estudiante. Estudiante seleccionado y se elige quién retira.";
+    }
+
+    $$(".ex-rut").forEach(btn => {
+      btn.addEventListener("click", () => {
+        $("#searchRetiro").value = btn.dataset.rut;
+        $("#btnSearchRetiro").click();
+      });
+    });
+
+    let autoOpenTimer = null;
+    $("#searchRetiro").addEventListener("input", () => {
+      clearTimeout(autoOpenTimer);
+      const vRaw = ($("#searchRetiro").value || "").trim();
+      const v = normalizeRut(vRaw);
+      autoOpenTimer = setTimeout(() => {
+        if (!v || v.length < 3) return;
+        if (adultsByRutN[v] || studentsByRutN[v]) $("#btnSearchRetiro").click();
+      }, 450);
+    });
+
+    $("#searchRetiro").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        $("#btnSearchRetiro").click();
+      }
+    });
+
+    $("#btnSearchRetiro").addEventListener("click", () => {
+      const rutRaw = ($("#searchRetiro").value || "").trim();
+      const rut = normalizeRut(rutRaw);
+      if (!rut) {
+        alert("Ingresa RUT o nombre (en este wireframe, usa un RUT de ejemplo).");
+        return;
+      }
+
+      if (adultsByRutN[rut]) {
+        openAdultFlow(rut);
+        return;
+      }
+      if (studentsByRutN[rut]) {
+        openStudentFlow(rut);
+        return;
+      }
+      alert("RUT no reconocido en este wireframe. Usa uno de los ejemplos.");
+    });
+
+    // -------------------------
+    // Retiro modal state
+    // -------------------------
+    let selectedStudents = new Map(); // name -> {name,curso,rut?}
+    let draftAuth = null;
+    let authRequired = false;
+
+    const authBadge = $("#authBadge");
+    const authSummary = $("#authSummary");
+    const authRequiredHint = $("#authRequiredHint");
+    const btnOpenAuth = $("#btnOpenAuth");
+
+    function setAuthUI(required, ok) {
+      authRequired = required;
+
+      if (!required) {
+        authBadge.textContent = "No requerida";
+        authBadge.className = "text-xs font-semibold px-2 py-1 rounded-full bg-gray-200 text-gray-700";
+        btnOpenAuth.classList.add("hidden");
+        authRequiredHint.classList.add("hidden");
+        authSummary.classList.add("hidden");
+        authSummary.innerHTML = "";
+        return;
+      }
+
+      btnOpenAuth.classList.remove("hidden");
+      authRequiredHint.classList.remove("hidden");
+
+      if (ok) {
+        authBadge.textContent = "Registrada";
+        authBadge.className = "text-xs font-semibold px-2 py-1 rounded-full bg-green-100 text-green-800";
+        authSummary.classList.remove("hidden");
+        authSummary.innerHTML = `
+          <div><span class="font-semibold">Medio:</span> ${draftAuth?.medio || "—"} · <span class="font-semibold">Prueba:</span> ${draftAuth?.prueba || "—"}</div>
+          <div><span class="font-semibold">Responsable:</span> ${draftAuth?.responsable || "—"}</div>
+        `;
+      } else {
+        authBadge.textContent = "Pendiente";
+        authBadge.className = "text-xs font-semibold px-2 py-1 rounded-full bg-amber-100 text-amber-800";
+        authSummary.classList.add("hidden");
+        authSummary.innerHTML = "";
+      }
+    }
+
+    btnOpenAuth.addEventListener("click", () => openModal("modalAuth"));
+
+    function updateAuthResponsable() {
+      const medio = $("#authMedio").value;
+      const ap = $("#authApoderado").value;
+      if (medio === "Llamada telefónica") $("#authResponsable").value = CURRENT_USER;
+      else if (medio) $("#authResponsable").value = ap || "—";
+      else $("#authResponsable").value = "";
+    }
+    $("#authMedio").addEventListener("change", updateAuthResponsable);
+    $("#authApoderado").addEventListener("change", updateAuthResponsable);
+
+    $("#formAuth").addEventListener("submit", (e) => {
+      e.preventDefault();
+      draftAuth = {
+        apoderadoAutoriza: $("#authApoderado").value,
+        medio: $("#authMedio").value,
+        prueba: $("#authPrueba").value.trim(),
+        responsable: $("#authResponsable").value || ( ($("#authMedio").value === "Llamada telefónica") ? CURRENT_USER : ($("#authApoderado").value || "—") ),
+        obs: $("#authObs").value.trim()
+      };
+      setAuthUI(true, true);
+      closeModal("modalAuth");
+      alert("Autorización guardada (wireframe).");
+    });
+
+    // -------------------------
+    // Helpers selección manual (adulto sin enrolados)
+    // -------------------------
+    function normalize(s) {
+      return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g," ").trim();
+    }
+    function queryStudentsAny(q) {
+      const nq = normalize(q);
+      if (!nq) return [];
+      return ALL_STUDENTS.filter(st => normalize(`${st.name} ${st.rut} ${st.curso}`).includes(nq));
+    }
+
+    function renderAdultSelectedChips() {
+      const wrap = $("#adultSelectedChips");
+      const count = $("#adultSelectedCount");
+      if (!wrap || !count) return;
+
+      wrap.innerHTML = "";
+      const arr = [...selectedStudents.values()];
+      count.textContent = arr.length;
+
+      if (arr.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "text-sm text-gray-500";
+        empty.textContent = "Aún no hay estudiantes seleccionados.";
+        wrap.appendChild(empty);
+        return;
+      }
+
+      arr.forEach(st => {
+        const label = st.rut ? `${st.name} · ${st.rut}` : st.name;
+        const chip = document.createElement("div");
+        chip.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-100 border text-sm";
+        chip.innerHTML = `<span class="font-medium">${label}</span><button type="button" class="text-gray-500 hover:text-gray-900">✕</button>`;
+        chip.querySelector("button").addEventListener("click", () => {
+          selectedStudents.delete(st.name);
+          renderAdultSelectedChips();
+        });
+        wrap.appendChild(chip);
+      });
+    }
+
+    function hideAdultResults() {
+      const box = $("#adultSearchResults");
+      const list = $("#adultResultsList");
+      if (box) box.classList.add("hidden");
+      if (list) list.innerHTML = "";
+    }
+    function showAdultResults(list) {
+      const box = $("#adultSearchResults");
+      const host = $("#adultResultsList");
+      if (!box || !host) return;
+
+      host.innerHTML = "";
+      if (list.length === 0) {
+        host.innerHTML = `<div class="px-4 py-3 text-sm text-gray-500">Sin resultados.</div>`;
+      } else {
+        list.slice(0, 8).forEach(st => {
+          const row = document.createElement("button");
+          row.type = "button";
+          row.className = "w-full text-left px-4 py-3 hover:bg-gray-50 flex items-center justify-between gap-3";
+          row.innerHTML = `
+            <div>
+              <div class="text-sm font-semibold">${st.name}</div>
+              <div class="text-xs text-gray-500">${st.rut} · ${st.curso}</div>
+            </div>
+            <div class="text-xs font-semibold text-gray-700">Agregar</div>
+          `;
+          row.addEventListener("click", () => {
+            selectedStudents.set(st.name, { name: st.name, curso: st.curso, rut: st.rut });
+            renderAdultSelectedChips();
+            $("#adultSearchStudent").value = "";
+            hideAdultResults();
+            $("#adultSearchStudent").focus();
+          });
+          host.appendChild(row);
+        });
+      }
+      box.classList.remove("hidden");
+    }
+
+    function wireAdultManualPickerEvents() {
+      const input = $("#adultSearchStudent");
+      if (!input) return;
+
+      input.addEventListener("input", () => {
+        const q = input.value;
+        if (!q.trim()) return hideAdultResults();
+        showAdultResults(queryStudentsAny(q));
+      });
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const res = queryStudentsAny(input.value);
+          if (res.length > 0) {
+            selectedStudents.set(res[0].name, { name: res[0].name, curso: res[0].curso, rut: res[0].rut });
+            renderAdultSelectedChips();
+            input.value = "";
+            hideAdultResults();
+          }
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        const inside = e.target.closest("#adultNoEnroladoPickWrap");
+        if (!inside) hideAdultResults();
+      });
+    }
+
+    // Listado de archivos (wireframe)
+    function updateAdultFilesList() {
+      const input = $("#adultJustificacionFiles");
+      const list = $("#adultFilesList");
+      if (!input || !list) return;
+      list.innerHTML = "";
+      const files = [...(input.files || [])];
+      if (files.length === 0) {
+        list.innerHTML = `<div class="text-gray-500">Sin archivos adjuntos.</div>`;
+        return;
+      }
+      files.forEach(f => {
+        const item = document.createElement("div");
+        item.className = "flex items-center justify-between gap-2";
+        item.innerHTML = `<span class="truncate">${f.name}</span><span class="text-gray-500">${Math.round(f.size/1024)} KB</span>`;
+        list.appendChild(item);
+      });
+    }
+
+    // -------------------------
+    // Open flows
+    // -------------------------
+    function resetRetiroModalCommon() {
+      $("#formRetiro").reset();
+      prefill();
+
+      selectedStudents = new Map();
+      draftAuth = null;
+      setAuthUI(false, false);
+
+      // default: visible (student lo usa); cada flujo decide después
+      setAuthSectionVisible(true);
+
+      $("#wrapHoraRegreso").classList.add("hidden");
+      $("#retiroHoraRegreso").required = false;
+      $("#retiroHoraRegreso").value = "";
+
+      const r1 = document.querySelector("input[name='retiroModalidadStudent'][value='con_persona']");
+      if (r1) r1.checked = true;
+
+      $("#studentExternoBox").classList.add("hidden");
+
+      // Adult no enrolados reset
+      $("#adultNoEnroladosBox").classList.add("hidden");
+      $("#adultNoEnroladoPickWrap").classList.add("hidden");
+      hideAdultResults();
+      renderAdultSelectedChips();
+
+      $("#adultJustificacionWrap").classList.add("hidden");
+      $("#adultJustificacion").required = false;
+      $("#adultJustificacion").value = "";
+      $("#adultAcknowledge").checked = false;
+
+      const f = $("#adultJustificacionFiles");
+      if (f) f.value = "";
+      updateAdultFilesList();
+
+      $("#adultNoStudentsHint").classList.add("hidden");
+
+      $("#retiroObsGlobal").required = false;
+      $("#retiroObsHint").textContent = "Solo es obligatoria si Motivo=Otro.";
+    }
+
+    function openAdultFlow(rut) {
+      resetRetiroModalCommon();
+      setMode("adult");
+
+      // Adultos: NO mostrar sección autorización
+      setAuthSectionVisible(false);
+
+      const a = adultsByRutN[rut];
+
+      // populate adult select
+      const sel = $("#retiroRetiranteAdult");
+      sel.innerHTML = "";
+      const opt = document.createElement("option");
+      opt.value = a.key;
+      opt.textContent = `${a.name} (${a.key.split("|")[1]})`;
+      sel.appendChild(opt);
+      sel.value = a.key;
+
+      $("#telefonoApoderadoAdult").textContent = a.tel || "—";
+      $("#emailApoderadoAdult").textContent = a.email || "—";
+
+      const list = studentsByAdultKey[a.key] || [];
+      const host = $("#adultStudentList");
+      host.innerHTML = "";
+
+      // Caso enrolado => checkboxes
+      list.forEach(st => {
+        const id = `adult_${st.name.replace(/\W+/g,"_")}`;
+        const item = document.createElement("label");
+        item.className = "flex items-center justify-between gap-3 border rounded-lg px-3 py-2 bg-white";
+        item.innerHTML = `
+          <span class="text-sm"><span class="font-semibold">${st.name}</span><span class="text-xs text-gray-500"> · ${st.curso}</span></span>
+          <input type="checkbox" id="${id}" class="h-4 w-4" checked />
+        `;
+        const cb = item.querySelector("input");
+        selectedStudents.set(st.name, { ...st });
+        cb.addEventListener("change", () => {
+          if (cb.checked) selectedStudents.set(st.name, { ...st });
+          else selectedStudents.delete(st.name);
+        });
+        host.appendChild(item);
+      });
+
+      const noEnrolados = list.length === 0;
+
+      // Caso NO enrolado => habilitar selector manual + justificación + adjuntos + checkbox responsabilidad
+      if (noEnrolados) {
+        $("#adultNoEnroladosBox").classList.remove("hidden");
+        $("#adultNoEnroladoPickWrap").classList.remove("hidden");
+
+        $("#adultJustificacionWrap").classList.remove("hidden");
+        $("#adultJustificacion").required = true;
+
+        $("#adultNoStudentsHint").classList.add("hidden"); // se reemplaza por selector manual
+
+        // Eventos
+        wireAdultManualPickerEvents();
+        $("#adultJustificacionFiles").addEventListener("change", updateAdultFilesList);
+        updateAdultFilesList();
+        renderAdultSelectedChips();
+      } else {
+        // Enrolado: si por alguna razón no tiene lista (vacía), muestra hint
+        $("#adultNoStudentsHint").classList.toggle("hidden", list.length > 0);
+      }
+
+      setAuthUI(false, false);
+      openModal("modalRetiro");
+    }
+
+    function openStudentFlow(rut) {
+      resetRetiroModalCommon();
+      setMode("student");
+
+      // Student: mostrar sección autorización (cuando aplica)
+      setAuthSectionVisible(true);
+
+      const st = studentsByRutN[rut];
+      $("#studentName").textContent = st.name;
+      $("#studentCurso").textContent = st.curso;
+
+      selectedStudents.set(st.name, { name: st.name, curso: st.curso });
+
+      // Populate retirante select
+      const sel = $("#retiroRetiranteStudent");
+      sel.innerHTML = `<option value="">Selecciona</option>`;
+      st.apoderados.forEach(n => {
+        const o = document.createElement("option");
+        o.value = n;
+        o.textContent = `${n} (Apoderado enrolado)`;
+        sel.appendChild(o);
+      });
+      const ext = document.createElement("option");
+      ext.value = "__externo__";
+      ext.textContent = "No enrolado (externo)";
+      sel.appendChild(ext);
+
+      if (st.apoderados.length) sel.value = st.apoderados[0];
+
+      function recomputeStudentAuth() {
+        const ret = sel.value;
+        const modalidad = document.querySelector("input[name='retiroModalidadStudent']:checked")?.value || "con_persona";
+        const req = (ret === "__externo__") || (modalidad === "autonomo");
+        if (!req) {
+          draftAuth = null;
+          setAuthUI(false, false);
+        } else {
+          setAuthUI(true, !!draftAuth);
+        }
+        $("#studentExternoBox").classList.toggle("hidden", ret !== "__externo__");
+      }
+
+      sel.addEventListener("change", () => {
+        draftAuth = null;
+        recomputeStudentAuth();
+      });
+      $$("input[name='retiroModalidadStudent']").forEach(r => r.addEventListener("change", () => {
+        draftAuth = null;
+        recomputeStudentAuth();
+        if (document.querySelector("input[name='retiroModalidadStudent']:checked")?.value === "autonomo") {
+          openModal("modalAuth");
+        }
+      }));
+
+      recomputeStudentAuth();
+      openModal("modalRetiro");
+    }
+
+    // Tipo temporal => hora regreso
+    $$("input[name='retiroTipo']").forEach(r => {
+      r.addEventListener("change", () => {
+        const tipo = document.querySelector("input[name='retiroTipo']:checked").value;
+        if (tipo === "temporal") {
+          $("#wrapHoraRegreso").classList.remove("hidden");
+          $("#retiroHoraRegreso").required = true;
+        } else {
+          $("#wrapHoraRegreso").classList.add("hidden");
+          $("#retiroHoraRegreso").required = false;
+          $("#retiroHoraRegreso").value = "";
+        }
+      });
+    });
+
+    // Motivo=Otro => Observación global requerida
+    $("#retiroMotivo").addEventListener("change", () => {
+      const isOtro = $("#retiroMotivo").value === "__otro__";
+      $("#retiroObsGlobal").required = isOtro;
+      $("#retiroObsHint").textContent = isOtro ? "Motivo=Otro requiere observación." : "Solo es obligatoria si Motivo=Otro.";
+    });
+
+    // Submit Retiro
+    $("#formRetiro").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const mode = $("#retiroEntryMode").value;
+      const fecha = formatDateToDDMMYYYY($("#retiroFecha").value);
+      const hs = $("#retiroHoraSalida").value || "—";
+      const tipoRetiro = document.querySelector("input[name='retiroTipo']:checked").value;
+      const hr = (tipoRetiro === "temporal") ? ($("#retiroHoraRegreso").value || "—") : "—";
+      const motivo = ($("#retiroMotivo").value === "__otro__") ? "Otro" : ($("#retiroMotivo").value || "—");
+
+      if (tipoRetiro === "temporal" && $("#retiroHoraRegreso").value && $("#retiroHoraRegreso").value <= $("#retiroHoraSalida").value) {
+        alert("La hora de regreso debe ser posterior a la hora de salida.");
+        return;
+      }
+
+      // Validaciones específicas: adulto sin enrolados
+      if (mode === "adult") {
+        const key = $("#retiroRetiranteAdult").value;
+        const list = studentsByAdultKey[key] || [];
+        const noEnrolados = list.length === 0;
+
+        if (noEnrolados) {
+          const just = ($("#adultJustificacion").value || "").trim();
+          if (!just) {
+            alert("Debes ingresar una justificación para registrar este retiro (adulto sin estudiantes enrolados).");
+            $("#adultJustificacion").focus();
+            return;
+          }
+          if (!$("#adultAcknowledge").checked) {
+            alert("Debes confirmar el checkbox de responsabilidad institucional para registrar este retiro.");
+            $("#adultAcknowledge").focus();
+            return;
+          }
+          if (selectedStudents.size === 0) {
+            alert("Debes seleccionar al menos 1 estudiante para registrar este retiro (caso sin enrolados).");
+            $("#adultSearchStudent").focus();
+            return;
+          }
+        }
+      }
+
+      if (selectedStudents.size === 0) {
+        alert("No hay estudiantes seleccionados.");
+        return;
+      }
+
+      // Determine retirante label + auth requirement
+      let retiranteLabel = "—";
+      let responsable = "—";
+      let requiresAuthNow = false;
+
+      if (mode === "adult") {
+        const key = $("#retiroRetiranteAdult").value;
+        retiranteLabel = key ? key.split("|")[0] : "—";
+        requiresAuthNow = false; // en modo adulto no se usa autorización en este wireframe
+      } else {
+        const ret = $("#retiroRetiranteStudent").value;
+        const modalidad = document.querySelector("input[name='retiroModalidadStudent']:checked")?.value || "con_persona";
+        retiranteLabel = (modalidad === "autonomo") ? "Autónomo (estudiante)" : (ret === "__externo__" ? "No enrolado (externo)" : ret);
+        requiresAuthNow = (ret === "__externo__") || (modalidad === "autonomo");
+      }
+
+      if (requiresAuthNow && !draftAuth) {
+        alert("Debes registrar autorización con prueba antes de guardar.");
+        openModal("modalAuth");
+        return;
+      }
+
+      if (requiresAuthNow) {
+        responsable = (draftAuth.medio === "Llamada telefónica") ? CURRENT_USER : (draftAuth.apoderadoAutoriza || "—");
+      }
+
+      [...selectedStudents.values()].forEach(st => {
+        retiros.unshift({
+          fecha,
+          curso: st.curso || "—",
+          estudiante: st.name,
+          salida: hs,
+          regreso: hr,
+          retirante: retiranteLabel,
+          motivo,
+          responsable: requiresAuthNow ? responsable : "—"
+        });
+      });
+
+      renderRetiros();
+      alert("Retiro registrado (wireframe).");
+      closeModal("modalRetiro");
+    });
+
+    // -------------------------
+    // Salidas
+    // -------------------------
+    $("#btnOpenSalida").addEventListener("click", () => openModal("modalSalida"));
+
+    const chipsWrap = $("#salidaChips");
+    const countEl = $("#salidaCount");
+    const panelAddLista = $("#panelAddLista");
+    const searchStudentInput = $("#salidaSearchStudent");
+    const resultsBox = $("#salidaSearchResults");
+    const resultsList = $("#salidaResultsList");
+    const selected = new Set();
+
+    function renderChips() {
+      chipsWrap.innerHTML = "";
+      [...selected].forEach(key => {
+        const st = ALL_STUDENTS.find(x => `${x.rut}::${x.name}` === key) || { name:key, rut:"—" };
+        const label = st.rut && st.rut !== "—" ? `${st.name} · ${st.rut}` : st.name;
+
+        const chip = document.createElement("div");
+        chip.className = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-100 border text-sm";
+        chip.innerHTML = `<span class="font-medium">${label}</span><button type="button" class="text-gray-500 hover:text-gray-900">✕</button>`;
+        chip.querySelector("button").addEventListener("click", () => { selected.delete(key); renderChips(); });
+        chipsWrap.appendChild(chip);
+      });
+      countEl.textContent = selected.size;
+      if (selected.size === 0) {
+        const empty = document.createElement("div");
+        empty.className = "text-sm text-gray-500";
+        empty.textContent = "Aún no hay estudiantes seleccionados.";
+        chipsWrap.appendChild(empty);
+      }
+    }
+    renderChips();
+
+    $("#btnAddSeleccion").addEventListener("click", () => {
+      panelAddLista.classList.toggle("hidden");
+      if (!panelAddLista.classList.contains("hidden")) setTimeout(() => searchStudentInput.focus(), 0);
+    });
+
+    function hideResults() { resultsBox.classList.add("hidden"); resultsList.innerHTML=""; }
+    function showResults(list) {
+      resultsList.innerHTML = "";
+      if (list.length === 0) {
+        resultsList.innerHTML = `<div class="px-4 py-3 text-sm text-gray-500">Sin resultados.</div>`;
+      } else {
+        list.slice(0,8).forEach(st => {
+          const row = document.createElement("button");
+          row.type = "button";
+          row.className = "w-full text-left px-4 py-3 hover:bg-gray-50 flex items-center justify-between gap-3";
+          row.innerHTML = `
+            <div>
+              <div class="text-sm font-semibold">${st.name}</div>
+              <div class="text-xs text-gray-500">${st.rut} · ${st.curso}</div>
+            </div>
+            <div class="text-xs font-semibold text-gray-700">Agregar</div>
+          `;
+          row.addEventListener("click", () => {
+            selected.add(`${st.rut}::${st.name}`);
+            renderChips();
+            searchStudentInput.value = "";
+            hideResults();
+            searchStudentInput.focus();
+          });
+          resultsList.appendChild(row);
+        });
+      }
+      resultsBox.classList.remove("hidden");
+    }
+
+    searchStudentInput.addEventListener("input", () => {
+      const q = searchStudentInput.value;
+      if (!q.trim()) return hideResults();
+      showResults(queryStudentsAny(q));
+    });
+    searchStudentInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        const res = queryStudentsAny(searchStudentInput.value);
+        if (res.length > 0) {
+          selected.add(`${res[0].rut}::${res[0].name}`);
+          renderChips();
+          searchStudentInput.value = "";
+          hideResults();
+        }
+      }
+    });
+    document.addEventListener("click", (e) => {
+      const inside = e.target.closest("#panelAddLista");
+      if (!inside) hideResults();
+    });
+
+    $("#btnScanSalidaModal").addEventListener("click", () => {
+      const pick = ALL_STUDENTS[Math.floor(Math.random() * ALL_STUDENTS.length)];
+      selected.add(`${pick.rut}::${pick.name}`);
+      renderChips();
+      alert(`Simulación: estudiante agregado (${pick.name}).`);
+    });
+
+    $("#formSalida").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (selected.size === 0) return alert("Debes seleccionar al menos 1 estudiante.");
+      const hs = $("#salidaHoraSalida").value;
+      const hr = $("#salidaHoraRegreso").value;
+      if (hs && hr && hr <= hs) return alert("La hora de regreso debe ser posterior a la hora de salida.");
+
+      salidas.unshift({
+        fecha: formatDateToDDMMYYYY($("#salidaFecha").value),
+        curso: $("#salidaCurso").value || "—",
+        tipo: $("#salidaTipo").value || "—",
+        responsable: $("#salidaProfesor").value || "—",
+        salida: hs || "—",
+        regreso: hr || "—",
+        motivo: $("#salidaMotivo").value || "—",
+        count: selected.size
+      });
+      renderSalidas();
+      alert("Salida registrada (wireframe).");
+      closeModal("modalSalida");
+      e.target.reset();
+      selected.clear();
+      renderChips();
+      prefill();
+      panelAddLista.classList.add("hidden");
+      hideResults();
+      searchStudentInput.value = "";
+    });
+  </script>
+</body>
+</html>
